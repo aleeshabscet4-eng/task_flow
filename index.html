@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskFlow — Task Assigning & Management Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="animated-bg" aria-hidden="true">
+    <div class="bg-orb orb-one"></div><div class="bg-orb orb-two"></div><div class="bg-orb orb-three"></div>
+    <div class="bg-grid"></div>
+    <canvas id="particleCanvas"></canvas>
+  </div>
+
+<!-- ============ LOGIN SCREEN ============ -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="mark">TF</div>
+      <span>TaskFlow</span>
+    </div>
+    <h1>Sign in</h1>
+    <p class="sub">Pick a demo account to explore the role's dashboard.</p>
+    <div class="role-grid" id="roleGrid"></div>
+    <button class="btn-primary" id="loginBtn" disabled>Enter workspace</button>
+  </div>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div class="app" id="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="mark">TF</div>
+      <span>TaskFlow</span>
+    </div>
+
+    <nav id="navList"></nav>
+
+    <div class="sidebar-footer">
+      <div class="avatar" id="sideAvatar"></div>
+      <div class="meta">
+        <strong id="sideName"></strong>
+        <span id="sideRole"></span>
+      </div>
+      <button class="logout-btn" id="logoutBtn" title="Log out">⏻</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="topbar">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <div class="sub" id="pageSub">Welcome back</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-box">
+          <span class="icon">⌕</span>
+          <input type="text" id="searchInput" placeholder="Search tasks, projects…">
+        </div>
+        <div class="bell-wrap">
+          <button class="bell-btn" id="bellBtn">🔔<span class="bell-dot" id="bellDot" style="display:none;"></span></button>
+          <div class="notif-panel" id="notifPanel">
+            <h4>Notifications</h4>
+            <div id="notifList"></div>
+          </div>
+        </div>
+        <button class="btn-accent" id="newTaskBtn">+ New task</button>
+      </div>
+    </div>
+
+    <div id="viewRoot"></div>
+  </main>
+</div>
+
+<!-- ============ TASK DETAIL / CREATE MODAL ============ -->
+<div class="modal-overlay" id="taskModalOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="taskModalTitle">Task</h3>
+      <button class="modal-close" id="taskModalClose">✕</button>
+    </div>
+    <div class="modal-body" id="taskModalBody"></div>
+  </div>
+</div>
+
+<script src="./js/data.js"></script>
+<script src="./js/app.js"></script>
+<div class="toast" id="toast"></div>
+</body>
+</html>
